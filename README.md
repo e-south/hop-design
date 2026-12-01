@@ -6,32 +6,42 @@
 [![Python 3.12–3.14](https://img.shields.io/badge/python-3.12%E2%80%933.14-264653)](https://github.com/e-south/hop-design/blob/main/pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2a9d8f)](https://github.com/e-south/hop-design/blob/main/LICENSE)
 
-Given a stem sequence, Hairpin Oligonucleotide Processing (HOP) Design finds
-compatible ways to construct a DNA hairpin and release a duplex insert.
-Compare the alternatives, inspect the predicted products, or retrieve the
-source, adapter and primer sequences with their required end chemistry.
+Given a DNA stem, Hairpin Oligonucleotide Processing (HOP) Design finds ways to
+build the hairpin and release a duplex insert.
 
 ## Start here
 
-1. [Install HOP](https://github.com/e-south/hop-design/blob/main/docs/guides/install.md).
-2. [Discover designs around your stem](https://github.com/e-south/hop-design/blob/main/docs/guides/discover-designs.md): define the
-   product, inspect a preparation, and retrieve its oligos.
+[Install HOP](https://github.com/e-south/hop-design/blob/main/docs/guides/install.md) ·
+[Run your first search](https://github.com/e-south/hop-design/blob/main/docs/guides/discover-designs.md)
 
-<img src="https://raw.githubusercontent.com/e-south/hop-design/2e8f1a37e28019f8c2080ebaae917c35e30f9a28/assets/atlas-demo.webp" width="740" alt="The cursor moves across the Figure 2 UMAP while the hairpin and parallel-coordinate trace update together.">
+### Define one preparation
 
-If you already have a discovery directory, [reopen its saved choices](https://github.com/e-south/hop-design/blob/main/docs/guides/discover-designs.md#return-to-saved-results) to inspect or retrieve a preparation without repeating the search.
+Specify one stem arm and the desired product. HOP derives the paired arm and
+returns the source, adapter, primers, and ordered steps for a compatible preparation.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/e-south/hop-design/ea1f2c5b9b8affeaabfe28c4b6814abb8101200b/assets/preparation-figure.webp" width="740" alt="Figure 1. The design premise and one complete preparation from source oligo to released insert.">
+</p>
+
+### Compare the alternatives
+
+A change in sequence can affect both pairing and where enzymes cut. HOP checks
+these dependencies together. Around one fixed stem, the study found 32,452
+modeled preparations yielding 14,317 distinct inserts.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/e-south/hop-design/2e8f1a37e28019f8c2080ebaae917c35e30f9a28/assets/atlas-demo.webp" width="740" alt="Figure 2. The selected UMAP point, hairpin, and trace show the same preparation.">
+</p>
+
+For methods and results, see *Enzymatic DNA hairpin construction with automated
+preparation design* by Eric J. South and Mary J. Dunlop.
+[Study companion (access required)](https://gitlab.com/dunloplab/hairpin-construction-study).
 
 ## Documentation
 
-- [How construction works](https://github.com/e-south/hop-design/blob/main/docs/start/mental-model.md): inputs, construction steps and
-  search limits.
-- [Navigate a molecular map](https://github.com/e-south/hop-design/blob/main/docs/guides/share-atlas-edition/molecular-map.md): capture
-  fixed coordinates, then browse complete preparations and their materials.
-- [Task index](https://github.com/e-south/hop-design/blob/main/docs/index.md), [CLI commands](https://github.com/e-south/hop-design/blob/main/docs/reference/cli.md), and
-  [Python API](https://github.com/e-south/hop-design/blob/main/docs/reference/python-api.md).
-- For sequence anatomy without a preparation route, [compile an exact or DNA
-  IUPAC design](https://github.com/e-south/hop-design/blob/main/docs/guides/quickstart.md) or
-  [preview a substrate space](https://github.com/e-south/hop-design/blob/main/docs/guides/substrate-spaces.md).
+- [How construction works](https://github.com/e-south/hop-design/blob/main/docs/start/mental-model.md) · [Browse saved designs](https://github.com/e-south/hop-design/blob/main/docs/guides/share-atlas-edition/molecular-map.md)
+- [Compile a design](https://github.com/e-south/hop-design/blob/main/docs/guides/quickstart.md) · [Preview a substrate space](https://github.com/e-south/hop-design/blob/main/docs/guides/substrate-spaces.md)
+- [Task index](https://github.com/e-south/hop-design/blob/main/docs/index.md) · [CLI](https://github.com/e-south/hop-design/blob/main/docs/reference/cli.md) · [Python API](https://github.com/e-south/hop-design/blob/main/docs/reference/python-api.md)
 
 ## Contribute
 
