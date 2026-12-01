@@ -60,5 +60,5 @@ interruptions remove staging. After a power loss, the original remains the
 authority; inspect any `.DESTINATION.*` staging directory before removing it.
 
 See [execution and coverage](execution-and-coverage.md) for search scope and
-[the storage contract](../../dev/plans/checkpoint-storage/contract.md) for
+[the storage contract](../../architecture/decisions/0052-resumable-interface-surveys/storage.md) for
 implementation invariants.

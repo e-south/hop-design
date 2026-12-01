@@ -63,8 +63,7 @@ inventing site coordinates or unique repairs. Successful branches can be shown a
 explicit alternatives. Whole-molecule comparison, changed open-side positions,
 shared released product and material changes share one report vocabulary.
 
-The [user workflow](../../guides/discover-product-scaffolds.md) and
-[delivery plan](../../dev/plans/product-first-discovery.md) specify acceptance.
+See [how to request scaffold alternatives](../../guides/discover-product-scaffolds.md).
 Joint search, new molecular endpoints, and
 unfamiliar-user evaluation remain separate
 work.

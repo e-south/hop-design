@@ -39,5 +39,4 @@ without claiming a common product or inventing a completed failed molecule. Shar
 diagnostic text belongs to `export/construction/handoff`; request, discovery and
 comparison presentations reuse that formatter.
 
-See the [delivery plan](../../dev/plans/grouped-comparisons.md) and
-[comparison guide](../../guides/specify-a-comparison.md).
+See [how to cross scaffolds and methods](../../guides/specify-a-comparison.md#cross-scaffold-groups-with-preparation-methods).

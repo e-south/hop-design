@@ -53,6 +53,11 @@ raw sequence-space denominator.
 
 ## Foldback geometry
 
+Foldback-local discovery treats the PCR-amplified material as a duplex. HOP
+searches both exact nick strands by default and retains routes allowed by the
+enzyme’s recognition orientation and cut rules. Set the nick strand explicitly
+to search only that strand.
+
 A foldback domain declares finite nick-boundary, strand, annealing-arm, and loop
 possibilities. HOP orders those possibilities by retained endpoint overhead,
 then materializes exact precursor sequences within caller-authored constraints.

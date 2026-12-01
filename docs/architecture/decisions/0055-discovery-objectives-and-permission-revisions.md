@@ -49,5 +49,5 @@ The result counts observed classes among complete preparations at named stages.
 Unobserved classes remain unresolved. More routes or scaffold options do not
 increase the number of supplied experimental stem members.
 
-See [discovering and refining designs](../../guides/explore-scaffold-alternatives.md) for the
+See [discovering and refining designs](../../guides/discover-designs/prioritize-and-revise.md) for the
 CLI and Python calls.

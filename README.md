@@ -10,11 +10,11 @@ Hairpin Oligonucleotide Processing (HOP) Design finds compatible flanks and
 enzymes for a specified DNA stem. Each preparation lists the source
 oligo, adapter, primers, and steps to make a hairpin or release a duplex insert.
 
-## Start here
-
-- [Install HOP](https://github.com/e-south/hop-design/blob/main/docs/guides/install.md)
-- [Documentation index](https://github.com/e-south/hop-design/blob/main/docs/index.md)
-- [How it works](https://github.com/e-south/hop-design/blob/main/docs/start/mental-model.md)
+<p align="center">
+  <a href="https://github.com/e-south/hop-design/blob/main/docs/guides/install.md">Install HOP</a> &nbsp; · &nbsp;
+  <a href="https://github.com/e-south/hop-design/blob/main/docs/index.md">Documentation index</a> &nbsp; · &nbsp;
+  <a href="https://github.com/e-south/hop-design/blob/main/docs/start/mental-model.md">How it works</a>
+</p>
 
 ## First preparation
 

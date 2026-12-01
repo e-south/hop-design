@@ -20,9 +20,8 @@ keeps a stable comparison reference and exposes supported neighborhood alternati
 without nucleotide-entry fields. Browsing, evaluating new requests and relaxing
 requirements remain separate actions.
 
-Exact authored requests remain available through the operations below. The legacy
-`edit-view REQUEST --out NEW` authoring mode also remains available; it is separate
-from `edit-view RESULT --evaluated --out NEW`, which browses existing verified results.
+Use `edit-view RESULT --evaluated --out NEW` to inspect a verified result.
+Use the commands below to author a new edit.
 
 Purple positions mark substitutions and green positions mark additions. Ambiguous
 alignments retain exact regional words without inventing unique positional

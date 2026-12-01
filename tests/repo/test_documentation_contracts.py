@@ -84,7 +84,7 @@ def test_public_landing_page_routes_without_becoming_a_manual() -> None:
 
 def test_landing_page_opens_with_one_short_product_paragraph() -> None:
     readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
-    opening = readme.split("## Start here", maxsplit=1)[0]
+    opening = readme.split('<p align="center">', maxsplit=1)[0]
     paragraphs = [
         paragraph
         for paragraph in opening.split("\n\n")
@@ -103,20 +103,21 @@ def test_landing_page_keeps_navigation_and_example_separate() -> None:
     readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
 
     assert re.findall(r"^## (.+)$", readme, flags=re.MULTILINE) == [
-        "Start here",
         "First preparation",
         "Contribute",
         "Cite HOP",
     ]
-    contents = readme.split("## Start here", maxsplit=1)[1].strip().split("\n\n", maxsplit=1)[0]
-    links = [re.fullmatch(r"- \[[^\]]+\]\(([^)]+)\)", line) for line in contents.splitlines()]
+    before_example = readme.split("## First preparation", maxsplit=1)[0]
+    row = re.search(r'<p align="center">(.*?)</p>', before_example, flags=re.DOTALL)
+    assert row
+    links = re.findall(r'<a href="([^"]+)">[^<]+</a>', row.group(1))
     assert len(links) == 3
     for link, target in zip(
         links,
         ("docs/guides/install.md", "docs/index.md", "docs/start/mental-model.md"),
         strict=True,
     ):
-        assert link and link.group(1).endswith(f"/blob/main/{target}")
+        assert link.endswith(f"/blob/main/{target}")
 
     assert "/blob/main/CONTRIBUTING.md)" in readme
     citation = readme.split("## Cite HOP", maxsplit=1)[1]
@@ -244,11 +245,9 @@ def test_public_docs_distinguish_the_scientist_facade_from_specialist_surfaces()
 
 def test_discovery_docs_define_truthful_overhead_ordered_local_results() -> None:
     discovery = (REPO_ROOT / "docs" / "discovery" / "overview.md").read_text(encoding="utf-8")
-    mental_model = (REPO_ROOT / "docs" / "start" / "mental-model.md").read_text(encoding="utf-8")
     view_contracts = read_documentation("docs/reference/view-contracts.md")
     reliability = (REPO_ROOT / "RELIABILITY.md").read_text(encoding="utf-8")
     normalized = " ".join(discovery.split())
-    normalized_mental_model = " ".join(mental_model.split())
     normalized_views = " ".join(view_contracts.split())
     normalized_reliability = " ".join(reliability.split())
 
@@ -261,11 +260,8 @@ def test_discovery_docs_define_truthful_overhead_ordered_local_results() -> None
     assert "every candidate in the declared neighborhood was examined" not in normalized
     assert "infeasible" in discovery
     assert "truncated" in discovery
-    assert (
-        "Foldback-local discovery treats the PCR-amplified material as a duplex"
-        in normalized_mental_model
-    )
-    assert "searches both exact nick strands by default" in normalized_mental_model
+    assert "Foldback-local discovery treats the PCR-amplified material as a duplex" in normalized
+    assert "searches both exact nick strands by default" in normalized
     assert "local construction projection" in normalized
     for schema_id in (
         "hop.foldback-feasibility-landscape/v6",
@@ -726,10 +722,10 @@ def test_active_docs_do_not_teach_retired_candidate_ordering() -> None:
         assert retired_claim not in active_text
 
 
-def test_old_package_users_keep_a_versioned_documentation_route() -> None:
+def test_current_install_and_schema_routes_are_available() -> None:
     install = (REPO_ROOT / "docs/guides/install.md").read_text(encoding="utf-8")
     schemas = read_documentation("docs/reference/schemas.md")
-    assert "tree/v0.1.0a8" in install
+    assert "hop-design --version" in install
     assert "hop.interface-survey/v2" in schemas
     assert "hop.design/v2" in schemas
 

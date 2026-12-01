@@ -46,5 +46,4 @@ HOP owns these reusable contracts and renderers. Caller studies own panel
 rationale, physical inventory, assembly checks, and experimental and user
 evaluation.
 
-See the [public workflow](../../guides/specify-a-comparison.md) and
-[implementation checklist](../../dev/plans/terminal-scaffold-comparisons.md).
+See [how to specify stage controls and required members](../../guides/specify-a-comparison.md#specify-stage-controls-and-search-required-members-first).

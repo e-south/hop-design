@@ -41,4 +41,4 @@ construction-set schemas retain their meanings. The independently validated adap
 endpoint is specified in [ADR 0045](0045-adapter-ligated-hairpin-endpoint.md);
 viewing an intermediate remains distinct from requesting that endpoint.
 
-See the [implementation plan](../../dev/plans/comparison-specification.md).
+See [how to specify a comparison](../../guides/specify-a-comparison.md).

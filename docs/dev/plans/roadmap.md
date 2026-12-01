@@ -12,14 +12,6 @@ conflict. Apply the declared removal rule to every candidate that requests it,
 check its exact survivors and report infeasibility through the shared CLI and
 API. The implementation is [source cleanup](../../../src/hop_design/design/construction/execution/cleanup.py).
 
-## Published design-language contract
-
-The published `v0.1.0a8` design-language contract is recorded in the
-[tagged documentation](https://github.com/e-south/hop-design/tree/v0.1.0a8/docs).
-Use a release's own schema and compatibility rules. Compact checkpoint storage
-shipped in `0.1.0a11`. Check the [storage guide](../../reference/interface-survey-search/checkpoint-storage.md)
-before migrating or continuing a checkpoint with a different producer.
-
 ## Molecular organization of conditional exploration
 
 The browser and static exports share [parameter meanings and drawing locations](../../reference/molecular-parameters.md)

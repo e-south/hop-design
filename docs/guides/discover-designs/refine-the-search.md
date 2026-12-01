@@ -7,15 +7,9 @@ preparations, or revise the construction permissions explicitly. Start with
 
 ## Seek a useful contrast
 
-Use `design discover --diversify loop_nt` to prioritize different loop sizes within
-the same construction permissions. Repeat `--diversify` for joint dimensions.
-Continue, select, inspect and retrieve through the same commands. Sticky ends
-remain optional.
-
-To change a permitted arm range or method, preview a small explicit revision with
-`design revise`, then execute it into a new discovery. See
-[scaffold alternatives and permission edits](../explore-scaffold-alternatives.md)
-for CLI/API examples, supported dimensions and conflict recovery.
+Use a diversity objective to change which permitted choices are tried first.
+Use an explicit revision to change what is permitted. The
+[priority and revision guide](prioritize-and-revise.md) shows both commands.
 
 Start from your stem when seeking new constructions. Starting from an existing
 oligo specification also carries its material restrictions into the search.
@@ -122,8 +116,7 @@ from 14 through 24 nt, and every left/right sticky-end-to-stem spacing from 0
 through 6 bp (49 pairs). It includes the characterized
 Nt.Bpu10I, Nb.BsrDI and BsaI-HFv2 methods. Complete-route checks determine which
 combinations work within these permissions. Saved requests retain their resolved
-permissions. The earlier `linear-source/v1` context remains explicitly selectable
-with its original subsets. Loading it does not fill in omitted lengths.
+permissions, including which lengths were available.
 
 The context also declares primer-length limits, canonical basal pairing, a source
 handle domain and an exact synthetic adapter handle. They affect which options

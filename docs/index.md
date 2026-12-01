@@ -13,12 +13,6 @@ and Python API, from discovery through inspection and oligo retrieval.
 [How construction works](start/mental-model.md) ·
 [Concept index](language/ontology.md)
 
-<p align="center">
-  <a href="start/mental-model.md">
-    <img src="../assets/preparation-figure.webp" width="740" alt="Copying one strand preserves the paired stem through hairpin construction and insert release.">
-  </a>
-</p>
-
 For more specific inputs or comparisons:
 
 | I want to… | Guide |

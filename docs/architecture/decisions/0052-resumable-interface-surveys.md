@@ -31,6 +31,8 @@ The detailed decision and its extensions are grouped by responsibility:
 - [Checkpoints, coverage and inspection](0052-resumable-interface-surveys/checkpoints-and-inspection.md)
   records storage bindings, queue fairness, replay, conditional snapshots, exact
   selection, atlas retrieval and browser transport.
+- [Storage migration and provenance](0052-resumable-interface-surveys/storage.md)
+  defines content identity, producer compatibility and atomic conversion.
 
 For request authoring and commands, use the
 [survey guide](../../guides/survey-interfaces.md) and

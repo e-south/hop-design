@@ -12,7 +12,11 @@ inspect the result at README width. Use consistent molecule and oligo symbols.
 
 [`preparation-figure.webp`](preparation-figure.webp) is the design overview
 from Figure 1a. Export the saved page from a disposable copy with the panel
-letter hidden, crop above the separator, and add the rounded frame for the [documentation index](../docs/index.md).
+letter hidden, crop above the separator, and add the rounded frame for the [construction model](../docs/start/mental-model.md).
+
+[`preparation-route.webp`](preparation-route.webp) is the worked preparation
+from Figure 1b. Export the visible route from the saved manuscript artwork,
+remove its panel letter in the export copy, and fit the rounded frame to the route.
 
 [`atlas-demo.webp`](atlas-demo.webp) is the Figure 2 dissertation clip with
 the three slide subtitles. The 1480 × 826 WebP plays at up to 740 pixels wide
