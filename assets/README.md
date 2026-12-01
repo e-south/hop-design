@@ -10,10 +10,9 @@ The SVG embeds IBM Plex Sans under the accompanying
 Render with those fonts loaded, preserve the transparent rounded corners, and
 inspect the result at README width. Use consistent molecule and oligo symbols.
 
-[`preparation-figure.webp`](preparation-figure.webp) is a page export of the
-paper's Figure 1, with both the design premise and the complete worked
-preparation. Export the saved manuscript page at 1440 pixels wide, then add
-the outer matte and rounded corners for the README.
+[`preparation-figure.webp`](preparation-figure.webp) is the design overview
+from Figure 1a. Export the saved page from a disposable copy with the panel
+letter hidden, crop above the separator, and add the rounded README frame.
 
 [`atlas-demo.webp`](atlas-demo.webp) is the Figure 2 dissertation clip with
 the three slide subtitles. The 1480 × 826 WebP plays at up to 740 pixels wide
