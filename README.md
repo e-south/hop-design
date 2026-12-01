@@ -6,14 +6,15 @@
 [![Python 3.12–3.14](https://img.shields.io/badge/python-3.12%E2%80%933.14-264653)](https://github.com/e-south/hop-design/blob/main/pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2a9d8f)](https://github.com/e-south/hop-design/blob/main/LICENSE)
 
-Hairpin Oligonucleotide Processing (HOP) Design finds compatible flanks and
-enzymes for a specified DNA stem. Each preparation lists the source
-oligo, adapter, primers, and steps to make a hairpin or release a duplex insert.
+Hairpin Oligonucleotide Processing (HOP) Design finds ways to make a hairpin or
+release a duplex insert while preserving a specified DNA stem. Each preparation
+specifies the enzymes, processing steps, and oligos, including the source,
+primers, and any adapter with their required end chemistry.
 
 <p align="center">
-  <a href="https://github.com/e-south/hop-design/blob/main/docs/guides/install.md">Install HOP</a> &nbsp; · &nbsp;
-  <a href="https://github.com/e-south/hop-design/blob/main/docs/index.md">Documentation index</a> &nbsp; · &nbsp;
-  <a href="https://github.com/e-south/hop-design/blob/main/docs/start/mental-model.md">How it works</a>
+  <a href="https://github.com/e-south/hop-design/blob/e23d7d20f14bd2bcb8b0afc0153eab81e33e6dde/docs/guides/install.md">Install HOP</a> &nbsp; · &nbsp;
+  <a href="https://github.com/e-south/hop-design/blob/e23d7d20f14bd2bcb8b0afc0153eab81e33e6dde/docs/index.md">Documentation index</a> &nbsp; · &nbsp;
+  <a href="https://github.com/e-south/hop-design/blob/e23d7d20f14bd2bcb8b0afc0153eab81e33e6dde/docs/start/mental-model.md">How it works</a>
 </p>
 
 ## First preparation
@@ -39,34 +40,52 @@ The example finds 32 complete preparations. Read `preparation/preparation/report
 for the selected route and `preparation/preparation/oligos.csv` for sequences
 and required end chemistry.
 
-Run `python` in the same shell to inspect the same preparation.
+Run `python` in the same shell. Reopen the CLI’s selection and check its endpoint.
 
 ```pycon
->>> from csv import DictReader
 >>> from hop_design.construction import load_design_choices
->>> # Read designs/ and selection.json. Write the preparation to preparation-python/.
+>>> # Read designs/ and selection.json. Export the preparation to preparation-python/.
 >>> choices = load_design_choices("designs")
 >>> receipt = choices.retrieve("selection.json", "preparation-python")
 >>> receipt.endpoint
 'clone_ready_duplex'
->>> # Look up the source PCR primers in the exported 5′→3′ sequences.
+```
+
+Use the receipt to find the loop sequence and cleavage enzymes for that preparation.
+
+```pycon
+>>> # Match the receipt’s preparation ID to a row in the saved results.
+>>> preparation_id, = receipt.materialized_realization_ids
+>>> selected = next(
+...     row for row in choices.query()["paths"]
+...     if row["materialized_realization_id"] == preparation_id
+... )
+>>> selected["values"]["loop_word"]
+'AAA'
+>>> [enzyme["name"] for enzyme in selected["methods"]]
+['BsaI-HFv2', 'Nb.BsrDI', 'Nt.Bpu10I']
+```
+
+The oligo CSV lets you look up an exact sequence by name.
+
+```pycon
+>>> from csv import DictReader
+>>> # Read the exported sequences in 5′→3′ order.
 >>> with open("preparation-python/preparation/oligos.csv", newline="") as table:
 ...     sequences = {row["name"]: row["sequence_5prime"] for row in DictReader(table)}
 ...
 >>> sequences["source_materialization_forward_primer"]
 'ACGTACAGGTCTCA'
->>> sequences["source_materialization_reverse_primer"]
-'TAAGCAAAGCTTAG'
 ```
 
-The study atlas maps modeled preparations around one fixed stem.
+<p align="center">The study’s substrate space maps modeled preparations for one fixed stem.</p>
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/e-south/hop-design/2e8f1a37e28019f8c2080ebaae917c35e30f9a28/assets/atlas-demo.webp" width="740" alt="The selected map point, hairpin, and trace show the same preparation.">
 </p>
 
-The highlighted trace lists the selected preparation’s lengths, sequences,
-and enzymes. Color counts retained non-stem nucleotides across both insert strands.
+<p align="center">The trace shows one preparation’s lengths, sequences, and enzymes.
+Color counts non-stem nucleotides retained across both strands of the released insert.</p>
 
 ## Contribute
 

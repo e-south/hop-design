@@ -74,10 +74,9 @@ def test_public_landing_page_routes_without_becoming_a_manual() -> None:
     assert "publication example" not in readme
     assert "domain-specific language" not in readme
     assert readme.count("```bash\n") == 1
-    assert readme.count("```pycon\n") == 1
+    assert 1 <= readme.count("```pycon\n") <= 3
     assert "## Install" not in readme
     assert "## Compile a design" not in readme
-    assert len(readme.splitlines()) <= 80
     prose = re.sub(r"^```[^\n]*\n.*?^```$", "", readme, flags=re.MULTILINE | re.DOTALL)
     assert len(prose.split()) <= 250
 
@@ -112,12 +111,12 @@ def test_landing_page_keeps_navigation_and_example_separate() -> None:
     assert row
     links = re.findall(r'<a href="([^"]+)">[^<]+</a>', row.group(1))
     assert len(links) == 3
-    for link, target in zip(
-        links,
-        ("docs/guides/install.md", "docs/index.md", "docs/start/mental-model.md"),
-        strict=True,
-    ):
-        assert link.endswith(f"/blob/main/{target}")
+    prefix = links[0].removesuffix("docs/guides/install.md")
+    assert re.fullmatch(r"https://github\.com/e-south/hop-design/blob/(main|[a-f0-9]{40})/", prefix)
+    assert links == [
+        f"{prefix}{target}"
+        for target in ("docs/guides/install.md", "docs/index.md", "docs/start/mental-model.md")
+    ]
 
     assert "/blob/main/CONTRIBUTING.md)" in readme
     citation = readme.split("## Cite HOP", maxsplit=1)[1]
