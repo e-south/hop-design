@@ -10,11 +10,10 @@ The SVG embeds IBM Plex Sans under the accompanying
 Render with those fonts loaded, preserve the transparent rounded corners, and
 inspect the result at README width. Use consistent molecule and oligo symbols.
 
-[`atlas-demo.webp`](atlas-demo.webp) is the Figure 2 dissertation animation
-encoded for inline playback. The WebP keeps the 1600 × 894 composition,
-15 stops, and 15.65-second loop. The selected point, hairpin, and
-parallel-coordinate trace show the same preparation at each stop.
+[`atlas-demo.webp`](atlas-demo.webp) is the Figure 2 dissertation clip with
+the three slide subtitles. The 1480 × 826 WebP plays at up to 740 pixels wide
+in the README. The loop keeps all 15 stops and uses transparent rounded corners.
 
-Both the GitHub and GitLab READMEs embed this file at a specific commit.
-For an update, encode the reviewed Figure 2 clip, publish the WebP here,
-and point both embeds to the new asset commit.
+Both READMEs embed the same file at a specific commit. To refresh the animation,
+use the reviewed Figure 2 clip and its saved subtitle layer, publish the WebP
+here, and update both embeds.
