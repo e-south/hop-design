@@ -27,10 +27,11 @@ optional field to the construction context (or an explicit product request):
 ```
 
 The numbers are inclusive lengths of discarded fragments, in nucleotides.
-Discovery evaluates every cut made by the candidate's selected source nickases,
-checks that the required strands remain intact, and recompiles the full route
-with that certificate. It adds no new enzyme choice and does not waive unwanted
-sites. Omitting this permission retains the ordinary site rejection.
+Discovery uses these limits when retrying a candidate after an extra source-site
+conflict. It checks cuts made by the selected nickases, verifies that the
+required strands remain intact, and recompiles the route. Run the explicit
+source-partition check below to verify fragment lengths for a design accepted
+without that retry.
 
 Released-insert discovery evaluates source contexts separately. An explicit
 request continuation with cleanup must specify one exact source context; it

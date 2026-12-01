@@ -51,16 +51,14 @@ def test_public_landing_page_routes_without_becoming_a_manual() -> None:
     assert readme.startswith("# ![Hairpin Oligonucleotide Processing (HOP) Design")
     assert "assets/hop-design-banner.png" in readme
     assert "—" not in readme
-    assert "docs/guides/install.md" in readme
-    assert "docs/guides/quickstart.md" in readme
     assert "https://github.com/e-south/hop-design/blob/main/AGENTS.md" in readme
     assert "[AGENTS.md](AGENTS.md)" not in readme
-    assert "CONTRIBUTING.md" in readme
-    assert "SECURITY.md" in readme
-    assert "docs/index.md" in readme
     normalized = " ".join(readme.split())
     docs_index = (REPO_ROOT / "docs/index.md").read_text(encoding="utf-8")
     for route in (
+        "guides/quickstart.md",
+        "guides/substrate-spaces.md",
+        "../SECURITY.md",
         "guides/discover-product-scaffolds.md",
         "guides/specify-a-comparison.md",
         "guides/design-a-construction.md",
@@ -74,18 +72,18 @@ def test_public_landing_page_routes_without_becoming_a_manual() -> None:
     assert "scientist-facing facade" not in readme
     assert "second authority" not in readme
     assert "publication example" not in readme
-    assert "docs/guides/substrate-spaces.md" in readme
     assert "domain-specific language" not in readme
-    assert "```" not in readme
+    assert readme.count("```bash\n") == 1
+    assert 1 <= readme.count("```pycon\n") <= 3
     assert "## Install" not in readme
     assert "## Compile a design" not in readme
-    assert len(readme.splitlines()) <= 80
-    assert len(readme.split()) <= 250
+    prose = re.sub(r"^```[^\n]*\n.*?^```$", "", readme, flags=re.MULTILINE | re.DOTALL)
+    assert len(prose.split()) <= 250
 
 
 def test_landing_page_opens_with_one_short_product_paragraph() -> None:
     readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
-    opening = readme.split("## Start here", maxsplit=1)[0]
+    opening = readme.split('<p align="center">', maxsplit=1)[0]
     paragraphs = [
         paragraph
         for paragraph in opening.split("\n\n")
@@ -100,14 +98,39 @@ def test_landing_page_opens_with_one_short_product_paragraph() -> None:
         assert term in overview.lower()
 
 
-def test_landing_page_routes_tasks_and_ends_with_versioned_citation_guidance() -> None:
+def test_landing_page_keeps_navigation_and_example_separate() -> None:
     readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
-    sections = re.findall(r"^## (.+)$", readme, flags=re.MULTILINE)
 
-    assert sections == ["Start here", "Documentation", "Contribute", "Cite HOP"]
-    citation = " ".join(readme.split("## Cite HOP", maxsplit=1)[1].split())
-    assert "cite" in citation.lower()
+    assert re.findall(r"^## (.+)$", readme, flags=re.MULTILINE) == [
+        "First preparation",
+        "Contribute",
+        "Cite HOP",
+    ]
+    before_example = readme.split("## First preparation", maxsplit=1)[0]
+    row = re.search(r'<p align="center">(.*?)</p>', before_example, flags=re.DOTALL)
+    assert row
+    links = re.findall(r'<a href="([^"]+)">[^<]+</a>', row.group(1))
+    assert len(links) == 3
+    prefix = links[0].removesuffix("docs/guides/install.md")
+    assert re.fullmatch(r"https://github\.com/e-south/hop-design/blob/(main|[a-f0-9]{40})/", prefix)
+    assert links == [
+        f"{prefix}{target}"
+        for target in ("docs/guides/install.md", "docs/index.md", "docs/start/mental-model.md")
+    ]
+
+    assert "/blob/main/CONTRIBUTING.md)" in readme
+    citation = readme.split("## Cite HOP", maxsplit=1)[1]
     assert "version or commit" in citation
+
+
+def test_atlas_animation_uses_a_published_media_tag() -> None:
+    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    urls = re.findall(r'<img src="([^"]+/atlas-demo\.webp)"', readme)
+    assert len(urls) == 1
+    assert re.fullmatch(
+        r"https://raw\.githubusercontent\.com/e-south/hop-design/atlas-demo-v[1-9][0-9]*/assets/atlas-demo\.webp",
+        urls[0],
+    )
 
 
 def test_installation_continues_into_the_primary_discovery_tutorial() -> None:
@@ -116,6 +139,11 @@ def test_installation_continues_into_the_primary_discovery_tutorial() -> None:
     assert "discover-designs.md" in install.split("## Start designing", maxsplit=1)[1]
     assert "hop-design design discover" in tutorial
     assert "uv run hop-design" not in tutorial
+
+    published = re.search(r'^uv tool install "(hop-design==[^"]+)"$', install, re.MULTILINE)
+    assert published
+    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    assert f'uv pip install "{published.group(1)}"' in readme
 
 
 def test_map_capture_names_its_optional_dependency_before_first_fit() -> None:
@@ -153,12 +181,11 @@ def test_scientist_surface_keeps_the_64_member_space_as_a_verification_fixture()
     cli = read_documentation("docs/reference/cli.md")
     spec_path = REPO_ROOT / "examples" / "fixed-site-three-base-context.yaml"
 
-    for text in (readme, quickstart, guide):
+    for text in (quickstart, guide):
         assert "define" in text.lower()
         assert "preview" in text.lower()
         assert "compile" in text.lower()
-    for text in (readme, quickstart):
-        assert "payload library" not in text.lower()
+    assert "payload library" not in quickstart.lower()
     assert "hop-design space preview" in guide
     assert "hop-design space compile" in guide
     assert "hop-design verify" in guide
@@ -227,11 +254,9 @@ def test_public_docs_distinguish_the_scientist_facade_from_specialist_surfaces()
 
 def test_discovery_docs_define_truthful_overhead_ordered_local_results() -> None:
     discovery = (REPO_ROOT / "docs" / "discovery" / "overview.md").read_text(encoding="utf-8")
-    mental_model = (REPO_ROOT / "docs" / "start" / "mental-model.md").read_text(encoding="utf-8")
     view_contracts = read_documentation("docs/reference/view-contracts.md")
     reliability = (REPO_ROOT / "RELIABILITY.md").read_text(encoding="utf-8")
     normalized = " ".join(discovery.split())
-    normalized_mental_model = " ".join(mental_model.split())
     normalized_views = " ".join(view_contracts.split())
     normalized_reliability = " ".join(reliability.split())
 
@@ -244,11 +269,8 @@ def test_discovery_docs_define_truthful_overhead_ordered_local_results() -> None
     assert "every candidate in the declared neighborhood was examined" not in normalized
     assert "infeasible" in discovery
     assert "truncated" in discovery
-    assert (
-        "Foldback-local discovery treats the PCR-amplified material as a duplex"
-        in normalized_mental_model
-    )
-    assert "searches both exact nick strands by default" in normalized_mental_model
+    assert "Foldback-local discovery treats the PCR-amplified material as a duplex" in normalized
+    assert "searches both exact nick strands by default" in normalized
     assert "local construction projection" in normalized
     for schema_id in (
         "hop.foldback-feasibility-landscape/v6",
@@ -709,10 +731,10 @@ def test_active_docs_do_not_teach_retired_candidate_ordering() -> None:
         assert retired_claim not in active_text
 
 
-def test_old_package_users_keep_a_versioned_documentation_route() -> None:
+def test_current_install_and_schema_routes_are_available() -> None:
     install = (REPO_ROOT / "docs/guides/install.md").read_text(encoding="utf-8")
     schemas = read_documentation("docs/reference/schemas.md")
-    assert "tree/v0.1.0a8" in install
+    assert "hop-design --version" in install
     assert "hop.interface-survey/v2" in schemas
     assert "hop.design/v2" in schemas
 

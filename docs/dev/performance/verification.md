@@ -60,8 +60,7 @@ separate checkouts. Use a stable checkout for final checks.
   It reuses the existing public example. `--distribution extended` (the default)
   retains the complete source/wheel workflow comparisons. Use extended for
   packaging, dependencies, CLI wiring, asset inclusion, verification changes,
-  releases or uncertain impact. CI selects the mode below. A manuscript-only
-  change in a consumer repository uses that owner's checks.
+  releases or uncertain impact. CI selects the mode below.
 
 ## Installation qualification and runner changes
 
@@ -104,6 +103,10 @@ complete verification path. This relies on those branch protections: restore
 push verification before permitting direct or unchecked main updates. Release
 still qualifies its exact wheel/sdist and supported Python versions. Coverage
 reports come from PR qualification; there is no separate post-merge report.
+
+The README uses Codecov's standard badge for the last report uploaded to
+`main`. A CI dispatch on `main` refreshes that report. The source gate
+uses coverage.py and enforces its own 90% floor.
 
 The coverage choice was measured on one exhaustive-completion/replay test using
 three alternating fresh-process trials per condition (macOS arm64,

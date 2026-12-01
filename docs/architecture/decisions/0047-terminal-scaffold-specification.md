@@ -32,7 +32,4 @@ selection and portable preparation retrieval. Terminal comparison sheets consume
 verified whole-molecule portraits and material identities, retain molecular stage
 and polarity, and state when a long terminal sequence is cropped.
 
-The [delivery plan](../../dev/plans/terminal-scaffold-comparisons.md) also tracks
-stage-qualified controls, required-member search and reference-material reuse as
-separate increments. This terminal contract does not imply those deliveries are
-already complete.
+See [how to request a terminal form](../../guides/discover-product-scaffolds.md#request-the-terminal-form-of-a-hairpin).

@@ -1,8 +1,8 @@
 # Storage migration and provenance contract
 
-This is the contract to implement for [compact checkpoints](../checkpoint-storage.md).
-It proposes no change to the molecular request, search permissions or evidence
-needed to support or exclude a target.
+This contract governs checkpoint storage, migration and producer history.
+See the [storage guide](../../../reference/interface-survey-search/checkpoint-storage.md)
+for the supported maintenance commands.
 
 ## Three independent identities
 
@@ -22,9 +22,9 @@ provenance separately rather than normalizing arbitrary IDs away.
 
 ## Compatibility requires more than equal bytes
 
-Current bindings occur in several owners:
+Each layer owns a separate check.
 
-| Owner | Current behavior to address |
+| Owner | Responsibility |
 | --- | --- |
 | `design/runtime.py` | Producer identity includes every package source file and runtime versions. A storage edit changes that fingerprint. |
 | `surveys/index.py` and `admission/checkpoint.py` | Opening requires the stored producer and evaluation limits to equal the invocation. |
@@ -60,13 +60,13 @@ launch full-history replay or switch scientific permissions.
 
 ## Physical store and transactions
 
-Keep legacy reads while introducing one explicitly versioned block layout.
+Decode supported checkpoint formats through their versioned readers.
 Container hashes protect compressed bytes; original object hashes protect
 reconstructed authorities. Unknown versions, missing references, altered bytes,
 invalid ranges, overlaps and unexplained block contents fail admission.
 
 Use bounded single-threaded compression, a bounded decompression window and an
-8-MiB decoded cache. The measured candidate targets 4-MiB blocks and permits a
+8-MiB decoded cache. The block store targets 4-MiB blocks and permits a
 larger indivisible object only within the existing 64-MiB object limit. Validate
 frame sizes before allocation. A scan must clear stale decoded state, use ordered
 cursors and verify every original object hash.

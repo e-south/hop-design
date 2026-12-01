@@ -12,7 +12,6 @@ Module Author(s): Eric J. South
 from __future__ import annotations
 
 import re
-import tomllib
 from pathlib import Path
 
 import hop_design as hop
@@ -34,7 +33,6 @@ def test_installation_and_quickstart_separate_setup_from_compilation() -> None:
     readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     install = (REPO_ROOT / "docs" / "guides" / "install.md").read_text(encoding="utf-8")
     quickstart = (REPO_ROOT / "docs" / "guides" / "quickstart.md").read_text(encoding="utf-8")
-    assert "```" not in readme
     assert "hop-design compile" not in readme
     assert "--spec FILE" in quickstart
     assert "--sequence ATAACTTCGTATAGCATACATTATACGAAGTTAT" in quickstart
@@ -65,8 +63,6 @@ def test_governance_and_release_routes_exist() -> None:
 
 
 def test_installation_distinguishes_published_examples_from_checkout_version() -> None:
-    with (REPO_ROOT / "pyproject.toml").open("rb") as handle:
-        version = tomllib.load(handle)["project"]["version"]
     install = (REPO_ROOT / "docs/guides/install.md").read_text(encoding="utf-8")
     published, checkout = install.split("## Work from source", maxsplit=1)
     release = re.search(r'uv tool install "hop-design==([^\"]+)"', published)
@@ -76,8 +72,7 @@ def test_installation_distinguishes_published_examples_from_checkout_version() -
     assert f"# hop-design {released_version}" in published
     assert f"'{released_version}'" in published
     assert f'uv add "hop-design=={released_version}"' in published
-    assert f"# hop-design {version}" in checkout
-    assert "tree/v0.1.0a8" in install  # Older APIs retain their matching documentation.
+    assert "uv run hop-design --version" in checkout
 
 
 def test_source_layout_has_explicit_sprawl_limits() -> None:

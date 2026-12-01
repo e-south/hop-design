@@ -16,14 +16,9 @@ stage-specific shared controls, method groups and prior-product/material reuse.
 [Conditional exploration](../../guides/explore-conditional-variants.md) owns
 supported neighborhood choices, regional preservation and continuous inspection
 through the API, CLI and molecular viewport.
-[The construction walkthrough](../../guides/design-a-construction.md) explains
-one preparation and explicit alternatives. [The roadmap](roadmap.md) distinguishes
-implemented capabilities, older versions and remaining work.
-
-The earlier delivery sequence is implemented through those operations. Its
-acceptance records remain in the linked delivery plans. This page records
-durable experience principles. The constrained molecular viewport is
-implemented. Its performance with unfamiliar users remains unestablished.
+The [construction walkthrough](../../guides/design-a-construction.md) explains
+one preparation and explicit alternatives. See the [roadmap](roadmap.md) for
+open work.
 
 ## Information architecture: intention, options, comparison, handoff
 

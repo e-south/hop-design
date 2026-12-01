@@ -1,14 +1,11 @@
-# Explore scaffold alternatives and revise permissions
+# Prioritize a search or revise its permissions
 
-Start with the [stem-first workflow](discover-designs.md). Use these operations
-when the obtained preparations do not yet offer the comparison you need. The
-examples assume the public `construction` facade is imported and `stem` contains
-your supplied sequence.
+Start with the [first discovery](../discover-designs.md). A priority changes
+which permitted choices HOP tries first. A revision changes which choices HOP
+can try. To filter preparations already found, [query saved results](refine-the-search.md#add-scaffold-requirements-or-filters).
 
-The **scaffold** is the loop, added pairing and construction sequence around
-that stem. There are three distinct actions: filter preparations already found,
-search further within the saved permissions, or explicitly revise those
-permissions. The examples below show when to use the latter two.
+The Python examples use the public `construction` module and assume `stem`
+holds your supplied arm.
 
 ## Find different scaffold options
 
@@ -150,4 +147,4 @@ limit when appropriate. Fixed materials remain fixed. A ready preview means the
 declarations agree; complete construction is established by execution.
 
 To change a material policy while keeping the original stem and other hard
-requirements, follow the [saved material-context example](discover-designs/refine-the-search.md#revise-a-material-policy).
+requirements, follow the [saved material-context example](refine-the-search.md#revise-a-material-policy).

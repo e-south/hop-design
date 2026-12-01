@@ -1,14 +1,17 @@
 # HOP documentation
 
-Choose a task, then follow its guide through the CLI or Python API. The
-[installation guide](guides/install.md) identifies the version each workflow needs.
-
 ## Start here
 
-[Install HOP](guides/install.md), then follow [Discover designs around your stem](guides/discover-designs.md)
-through a complete CLI or Python workflow: supply one stem arm, choose a product,
-inspect a preparation and retrieve its oligos. Ends, scaffold properties and
-methods can be constrained as needed.
+- [Install HOP](guides/install.md)
+- [Find a preparation](guides/discover-designs.md)
+- [Try the Python REPL](guides/discover-designs.md#use-the-same-objects-in-python)
+- [Open saved results](guides/discover-designs.md#return-to-saved-results)
+
+Supply one stem arm and choose a product. The preparation guide covers the CLI
+and Python API, from discovery through inspection and oligo retrieval.
+
+[How construction works](start/mental-model.md) ·
+[Concept index](language/ontology.md)
 
 For more specific inputs or comparisons:
 
@@ -18,9 +21,6 @@ For more specific inputs or comparisons:
 | Make a controlled set of molecules | [Specify a molecular comparison](guides/specify-a-comparison.md) with required members and shared properties |
 | Author a complete construction request | [Design one construction](guides/design-a-construction.md), from materials to endpoint |
 
-Read [Understand the construction](start/mental-model.md) for the regions and steps.
-Use the [concept index](language/ontology.md) to look up a molecular feature,
-product, preparation or search term.
 For sequence anatomy without a preparation route, [compile a payload design](guides/quickstart.md)
 or [preview a substrate space](guides/substrate-spaces.md).
 
@@ -59,8 +59,6 @@ compilation to check their combination and materials.
 
 ### Inspect and share
 
-- [Return to saved results](guides/discover-designs.md#return-to-saved-results):
-  query or reopen recorded choices, or restore a downloaded view.
 - [Save and share preparations](guides/share-atlas-edition.md): reopen recorded
   choices and retrieve their figures and materials without repeating discovery.
 - [Render molecular views](guides/render-component-views.md).
@@ -85,5 +83,12 @@ compilation to check their combination and materials.
 
 ## Contribute
 
-[Contributor instructions](../CONTRIBUTING.md) and the [maintainer map](dev/README.md)
-cover implementation, verification, and releases.
+[Report an issue](https://github.com/e-south/hop-design/issues) ·
+[Report a security issue](../SECURITY.md) ·
+[Contribute](../CONTRIBUTING.md) ·
+[Agent instructions](https://github.com/e-south/hop-design/blob/main/AGENTS.md) ·
+[Maintainer map](dev/README.md)
+
+## Cite HOP
+
+Use the [software citation guidance](../README.md#cite-hop).

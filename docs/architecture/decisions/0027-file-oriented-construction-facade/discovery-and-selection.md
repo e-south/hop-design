@@ -12,8 +12,8 @@ and the other topic records.
 scaffolds and explicit preparation-change permissions before search.
 `ScaffoldDiscovery` and `discover_scaffolds` evaluate bounded strict branches.
 `select_scaffold_options` retrieves explicitly named members through ordinary
-replay-verified construction sets. The [product-first delivery plan](../../../dev/plans/product-first-discovery.md)
-records the implementation boundary and remaining work.
+replay-verified construction sets. [ADR 0043](../0043-product-driven-scaffold-discovery.md)
+defines the discovery contract.
 
 `project_construction_comparison` returns an opaque `ConstructionComparison`
 with canonical JSON and the same human report used by `compare_constructions`.

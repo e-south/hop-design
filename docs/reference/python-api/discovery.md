@@ -77,7 +77,7 @@ An optional `objective={"kind": "diversity", "parameters": ["loop_nt"]}` priorit
 contrasts within those permissions. The same contract supports insert, direct
 hairpin and adapter-ligated hairpin discovery. `query()["search_objective"]` reports
 the stage-specific dimensions and observed classes; continuation retains the
-objective. See [scaffold alternatives](../../guides/explore-scaffold-alternatives.md)
+objective. See [scaffold alternatives](../../guides/discover-designs/prioritize-and-revise.md)
 for supported dimensions and how search limits differ from molecular permissions.
 
 `preview_design_revision(intent, changes)` and `choices.revise(changes)` return a
@@ -175,8 +175,8 @@ Stage controls are `ResolvedStageControl` values with explicit member names;
 `PriorMaterialReuse` names a verified preparation and exact material roles.
 Both types, and `SelectedPreparationReference`, are exported by
 `hop_design.construction`.
-See the [public example](../../../examples/scaffold-discovery/README.md) and
-[active delivery boundary](../../dev/plans/product-first-discovery.md).
+See [how to specify a scaffold](../../guides/discover-product-scaffolds.md)
+or run the [example](../../../examples/scaffold-discovery/README.md).
 
 `explore_construction_options(path, *, max_continuations) -> ConstructionOptions`
 returns complete options before local selection. The explicit integer budget is

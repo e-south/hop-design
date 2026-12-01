@@ -156,3 +156,16 @@ def test_public_safety_accepts_generic_product_and_consumer_responsibilities(
 
     assert check_public_safety.main() == 0
     assert "Public-safety scan: ok (1 text files)" in capsys.readouterr().out
+
+
+def test_public_safety_reports_restricted_repository_links_without_the_url() -> None:
+    url = "https://gitlab.com/example/review-only"
+    content = f"[Results (access required)]({url})".encode()
+    _, findings = check_public_safety.scan_content(content, "docs/overview.md")
+    assert findings == ["docs/overview.md:1: restricted repository link"]
+
+
+def test_public_safety_reports_package_index_credentials_without_the_value() -> None:
+    pretend_token = "pypi-" + "AgEI" + "A" * 40
+    _, findings = check_public_safety.scan_content(pretend_token.encode(), "config.txt")
+    assert findings == ["config.txt:1: token-like credential"]
