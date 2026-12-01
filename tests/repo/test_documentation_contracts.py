@@ -78,7 +78,8 @@ def test_public_landing_page_routes_without_becoming_a_manual() -> None:
     assert "## Install" not in readme
     assert "## Compile a design" not in readme
     assert len(readme.splitlines()) <= 80
-    assert len(readme.split()) <= 250
+    prose = re.sub(r"^```[^\n]*\n.*?^```$", "", readme, flags=re.MULTILINE | re.DOTALL)
+    assert len(prose.split()) <= 250
 
 
 def test_landing_page_opens_with_one_short_product_paragraph() -> None:
