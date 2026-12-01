@@ -31,8 +31,12 @@ PATTERNS = {
         r"(?:research[\s_-]+studies|manufold|cruncher|dnadesign|eco1|retron)", re.IGNORECASE
     ),
     "private key material": re.compile(r"BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY"),
+    "restricted repository link": re.compile(
+        r"\[[^\]\n]*\baccess required\b[^\]\n]*\]\(\s*https://(?:www\.)?(?:github|gitlab)\.com/",
+        re.IGNORECASE,
+    ),
     "token-like credential": re.compile(
-        r"(?:sk-(?:proj-)?|gh[pousr]_|github_pat_|glpat-|xox[baprs]-)[A-Za-z0-9_-]{12,}"
+        r"(?:sk-(?:proj-)?|gh[pousr]_|github_pat_|glpat-|xox[baprs]-|pypi-AgEI)[A-Za-z0-9_-]{12,}"
     ),
     "cloud access key": re.compile(r"(?:AKIA|ASIA)[A-Z0-9]{16}"),
 }

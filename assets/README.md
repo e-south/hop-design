@@ -10,20 +10,15 @@ The SVG embeds IBM Plex Sans under the accompanying
 Render with those fonts loaded, preserve the transparent rounded corners, and
 inspect the result at README width. Use consistent molecule and oligo symbols.
 
-[`preparation-figure.webp`](preparation-figure.webp) is the design overview
-from Figure 1a. Export the saved page from a disposable copy with the panel
-letter hidden, crop above the separator, and add the rounded frame for the [construction model](../docs/start/mental-model.md).
+The [construction model](../docs/start/mental-model.md) uses
+[`preparation-figure.webp`](preparation-figure.webp) to show why the stem arms
+must stay complementary, and [`preparation-route.webp`](preparation-route.webp)
+to show the preparation from source oligo to released insert.
 
-[`preparation-route.webp`](preparation-route.webp) is the worked preparation
-from Figure 1b. Export the visible route from the saved manuscript artwork,
-remove its panel letter in the export copy, and fit the rounded frame to the route.
+[`atlas-demo.webp`](atlas-demo.webp) shows how selecting a map point changes
+the hairpin and its comparison trace. The 1480 × 826 animation has transparent
+rounded corners and displays at 740 pixels wide.
 
-[`atlas-demo.webp`](atlas-demo.webp) is the Figure 2 dissertation clip with
-the three slide subtitles. The 1480 × 826 WebP plays at up to 740 pixels wide
-in the README. The loop keeps all 15 stops and uses transparent rounded corners.
-
-Both READMEs embed the WebP from its own published tag, `atlas-demo-v1`.
-For a new animation, export the reviewed clip with its saved subtitle layer.
-Push a new `atlas-demo-vN` tag containing the WebP and verify that the raw
-URL serves the expected bytes. Then update both embeds. Keep existing asset
-tags so published package descriptions can still load their animations.
+The README loads the animation from `atlas-demo-v1`. Publish each replacement
+under a new `atlas-demo-vN` tag and verify the raw URL before updating the
+README. Published package descriptions keep using their original tags.

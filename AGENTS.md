@@ -19,7 +19,7 @@ Follow the [task index](docs/index.md) for reader-facing workflows and the
 
 Run focused checks and choose the gate in the
 [verification guide](docs/dev/performance/verification.md#choose-the-verification-boundary).
-Use its scope in the handoff. Use the owning study’s checks for manuscript-only work.
+Report which scope passed.
 
 ## Repository boundary
 

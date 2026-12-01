@@ -30,8 +30,8 @@ open end, where an adapter can pair with the source. A sequence that binds a
 primer early can also pair with the adapter later. HOP checks local choices
 together because they share bases, cuts, and material requirements.
 
-In the study's worked preparation, copying the source makes a duplex containing
-both stem arms. Cleavage and fragment removal expose the regions that fold back
+In the route shown below, copying the source makes a duplex containing both
+stem arms. Cleavage and fragment removal expose the regions that fold back
 and pair with the adapter. Ligation joins the retained DNA and adapter into one
 strand. A second amplification makes a duplex from the hairpin. Cutting that
 duplex releases the insert.

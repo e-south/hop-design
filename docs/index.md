@@ -92,6 +92,3 @@ compilation to check their combination and materials.
 ## Cite HOP
 
 Use the [software citation guidance](../README.md#cite-hop).
-The [study companion (access required)](https://gitlab.com/dunloplab/hairpin-construction-study)
-provides data and reproduction instructions for *Enzymatic DNA hairpin construction
-with automated preparation design*.

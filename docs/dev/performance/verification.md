@@ -60,8 +60,7 @@ separate checkouts. Use a stable checkout for final checks.
   It reuses the existing public example. `--distribution extended` (the default)
   retains the complete source/wheel workflow comparisons. Use extended for
   packaging, dependencies, CLI wiring, asset inclusion, verification changes,
-  releases or uncertain impact. CI selects the mode below. A manuscript-only
-  change in a consumer repository uses that owner's checks.
+  releases or uncertain impact. CI selects the mode below.
 
 ## Installation qualification and runner changes
 
