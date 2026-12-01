@@ -89,7 +89,7 @@ compilation to check their combination and materials.
 
 ## Contribute
 
-[Get help or report an issue](https://github.com/e-south/hop-design/issues) ·
+[Report an issue](https://github.com/e-south/hop-design/issues) ·
 [Report a security issue](../SECURITY.md) ·
 [Contribute](../CONTRIBUTING.md) ·
 [Agent instructions](https://github.com/e-south/hop-design/blob/main/AGENTS.md) ·

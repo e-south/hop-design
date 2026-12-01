@@ -73,7 +73,8 @@ def test_public_landing_page_routes_without_becoming_a_manual() -> None:
     assert "second authority" not in readme
     assert "publication example" not in readme
     assert "domain-specific language" not in readme
-    assert "```" not in readme
+    assert readme.count("```bash\n") == 1
+    assert readme.count("```pycon\n") == 1
     assert "## Install" not in readme
     assert "## Compile a design" not in readme
     assert len(readme.splitlines()) <= 80
@@ -97,28 +98,25 @@ def test_landing_page_opens_with_one_short_product_paragraph() -> None:
         assert term in overview.lower()
 
 
-def test_landing_page_gives_each_first_use_route_its_own_entry() -> None:
+def test_landing_page_keeps_navigation_and_example_separate() -> None:
     readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
 
     assert re.findall(r"^## (.+)$", readme, flags=re.MULTILINE) == [
         "Start here",
+        "First preparation",
         "Contribute",
         "Cite HOP",
     ]
     contents = readme.split("## Start here", maxsplit=1)[1].strip().split("\n\n", maxsplit=1)[0]
-    for line in contents.splitlines():
-        assert re.fullmatch(r"- \[[^\]]+\]\([^)]+\)", line), line
-    for route in (
-        "docs/guides/install.md",
-        "docs/guides/discover-designs.md",
-        "docs/guides/discover-designs.md#use-the-same-objects-in-python",
-        "docs/guides/discover-designs.md#return-to-saved-results",
-        "docs/index.md",
-        "docs/start/mental-model.md",
+    links = [re.fullmatch(r"- \[[^\]]+\]\(([^)]+)\)", line) for line in contents.splitlines()]
+    assert len(links) == 3
+    for link, target in zip(
+        links,
+        ("docs/guides/install.md", "docs/index.md", "docs/start/mental-model.md"),
+        strict=True,
     ):
-        assert f"/blob/main/{route})" in contents
-    for route in ("/hop-design/issues)", "(#contribute)", "(#cite-hop)"):
-        assert route in contents
+        assert link and link.group(1).endswith(f"/blob/main/{target}")
+
     assert "/blob/main/CONTRIBUTING.md)" in readme
     citation = readme.split("## Cite HOP", maxsplit=1)[1]
     assert "version or commit" in citation
@@ -130,6 +128,11 @@ def test_installation_continues_into_the_primary_discovery_tutorial() -> None:
     assert "discover-designs.md" in install.split("## Start designing", maxsplit=1)[1]
     assert "hop-design design discover" in tutorial
     assert "uv run hop-design" not in tutorial
+
+    published = re.search(r'^uv tool install "(hop-design==[^"]+)"$', install, re.MULTILINE)
+    assert published
+    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    assert f'uv pip install "{published.group(1)}"' in readme
 
 
 def test_map_capture_names_its_optional_dependency_before_first_fit() -> None:
