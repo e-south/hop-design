@@ -51,7 +51,8 @@ Run `python` in the same shell. Reopen the CLI’s selection and check its endpo
 'clone_ready_duplex'
 ```
 
-Use the receipt to find the loop sequence and cleavage enzymes for that preparation.
+Use the receipt to find the loop sequence and cleavage enzymes. The next two
+examples show the values from one run.
 
 ```pycon
 >>> # Match the receipt’s preparation ID to a row in the saved results.
@@ -61,7 +62,7 @@ Use the receipt to find the loop sequence and cleavage enzymes for that preparat
 ...     if row["materialized_realization_id"] == preparation_id
 ... )
 >>> selected["values"]["loop_word"]
-'AAA'
+'AAAG'
 >>> [enzyme["name"] for enzyme in selected["methods"]]
 ['BsaI-HFv2', 'Nb.BsrDI', 'Nt.Bpu10I']
 ```
