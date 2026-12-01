@@ -16,6 +16,8 @@ source, adapter and primer sequences with their required end chemistry.
 2. [Discover designs around your stem](https://github.com/e-south/hop-design/blob/main/docs/guides/discover-designs.md): define the
    product, inspect a preparation, and retrieve its oligos.
 
+![The hairpin and design-choice trace follow selections on the preparation map.](assets/atlas-demo.webp)
+
 If you already have a discovery directory, [reopen its saved choices](https://github.com/e-south/hop-design/blob/main/docs/guides/discover-designs.md#return-to-saved-results) to inspect or retrieve a preparation without repeating the search.
 
 ## Documentation

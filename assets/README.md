@@ -9,3 +9,8 @@ The SVG embeds IBM Plex Sans under the accompanying
 [Open Font License](fonts/OFL-IBM-Plex-Sans.txt); the heading uses Georgia.
 Render with those fonts loaded, preserve the transparent rounded corners, and
 inspect the result at README width. Use consistent molecule and oligo symbols.
+
+[`atlas-demo.webp`](atlas-demo.webp) shows four selections from 32 preparations
+generated with the [public discovery fixture](../tests/integration/test_design_discovery.py).
+At each stop, the selected point, hairpin drawing and trace show the same
+preparation.
