@@ -51,8 +51,7 @@ Run `python` in the same shell. Reopen the CLI’s selection and check its endpo
 'clone_ready_duplex'
 ```
 
-Use the receipt to find the loop sequence and cleavage enzymes. The next two
-examples show the values from one run.
+Look up the loop and enzymes in the saved results. These values are from one run.
 
 ```pycon
 >>> # Match the receipt’s preparation ID to a row in the saved results.
@@ -96,4 +95,3 @@ See the [contributor guide](https://github.com/e-south/hop-design/blob/main/CONT
 ## Cite HOP
 
 Cite HOP Design and record the software version or commit used.
-Publication DOI pending.
