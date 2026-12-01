@@ -97,22 +97,30 @@ def test_landing_page_opens_with_one_short_product_paragraph() -> None:
         assert term in overview.lower()
 
 
-def test_landing_page_routes_first_use_through_one_contents_section() -> None:
+def test_landing_page_gives_each_first_use_route_its_own_entry() -> None:
     readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
-    docs_index = (REPO_ROOT / "docs/index.md").read_text(encoding="utf-8")
 
-    assert re.findall(r"^## (.+)$", readme, flags=re.MULTILINE) == ["Start here"]
+    assert re.findall(r"^## (.+)$", readme, flags=re.MULTILINE) == [
+        "Start here",
+        "Contribute",
+        "Cite HOP",
+    ]
+    contents = readme.split("## Start here", maxsplit=1)[1].strip().split("\n\n", maxsplit=1)[0]
+    for line in contents.splitlines():
+        assert re.fullmatch(r"- \[[^\]]+\]\([^)]+\)", line), line
     for route in (
         "docs/guides/install.md",
         "docs/guides/discover-designs.md",
+        "docs/guides/discover-designs.md#use-the-same-objects-in-python",
         "docs/guides/discover-designs.md#return-to-saved-results",
         "docs/index.md",
         "docs/start/mental-model.md",
-        "CONTRIBUTING.md",
     ):
-        assert f"/blob/main/{route})" in readme
-    assert "/hop-design/issues)" in readme
-    citation = " ".join(docs_index.split("## Cite HOP", maxsplit=1)[1].split())
+        assert f"/blob/main/{route})" in contents
+    for route in ("/hop-design/issues)", "(#contribute)", "(#cite-hop)"):
+        assert route in contents
+    assert "/blob/main/CONTRIBUTING.md)" in readme
+    citation = readme.split("## Cite HOP", maxsplit=1)[1]
     assert "version or commit" in citation
 
 

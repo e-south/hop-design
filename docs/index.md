@@ -2,9 +2,10 @@
 
 ## Start here
 
-[Install HOP](guides/install.md) ·
-[Find a preparation](guides/discover-designs.md) ·
-[Open saved results](guides/discover-designs.md#return-to-saved-results)
+- [Install HOP](guides/install.md)
+- [Find a preparation](guides/discover-designs.md)
+- [Try the Python REPL](guides/discover-designs.md#use-the-same-objects-in-python)
+- [Open saved results](guides/discover-designs.md#return-to-saved-results)
 
 Supply one stem arm and choose a product. The preparation guide covers the CLI
 and Python API, from discovery through inspection and oligo retrieval.
@@ -96,6 +97,7 @@ compilation to check their combination and materials.
 
 ## Cite HOP
 
-Cite HOP Design and record the software version or commit used. For the methods
-and results, see *Enzymatic DNA hairpin construction with automated preparation
-design* and its [study companion (access required)](https://gitlab.com/dunloplab/hairpin-construction-study).
+Use the [software citation guidance](../README.md#cite-hop).
+The [study companion (access required)](https://gitlab.com/dunloplab/hairpin-construction-study)
+provides data and reproduction instructions for *Enzymatic DNA hairpin construction
+with automated preparation design*.
