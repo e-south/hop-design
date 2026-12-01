@@ -12,9 +12,9 @@ specifies the enzymes, processing steps, and oligos, including the source,
 primers, and any adapter with their required end chemistry.
 
 <p align="center">
-  <a href="https://github.com/e-south/hop-design/blob/e23d7d20f14bd2bcb8b0afc0153eab81e33e6dde/docs/guides/install.md">Install HOP</a> &nbsp; · &nbsp;
-  <a href="https://github.com/e-south/hop-design/blob/e23d7d20f14bd2bcb8b0afc0153eab81e33e6dde/docs/index.md">Documentation index</a> &nbsp; · &nbsp;
-  <a href="https://github.com/e-south/hop-design/blob/e23d7d20f14bd2bcb8b0afc0153eab81e33e6dde/docs/start/mental-model.md">How it works</a>
+  <a href="https://github.com/e-south/hop-design/blob/main/docs/guides/install.md">Install HOP</a> &nbsp; · &nbsp;
+  <a href="https://github.com/e-south/hop-design/blob/main/docs/index.md">Documentation index</a> &nbsp; · &nbsp;
+  <a href="https://github.com/e-south/hop-design/blob/main/docs/start/mental-model.md">How it works</a>
 </p>
 
 ## First preparation
@@ -26,7 +26,7 @@ arm, 5′→3′ from the open end toward the loop.
 # Create the environment used by both examples.
 uv venv --python 3.12
 source .venv/bin/activate
-uv pip install "hop-design==0.1.0a11"
+uv pip install "hop-design==0.1.0a12"
 
 # Search from one stem arm and the requested product. Save choices in designs/.
 hop-design design discover --stem ATAACTTCGTATAGCATACATTATACGAAGTTAT \
