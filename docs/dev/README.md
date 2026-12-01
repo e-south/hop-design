@@ -1,52 +1,33 @@
-# HOP Design maintainer map
+# Maintain HOP Design
 
-- [Construction module map](construction-map.md) locates request compilation,
-  search, comparison, verification and presentation, with focused test seams.
-- [Measure performance](performance.md) separates search, verification and display
-  costs, with disposable benchmark outputs and verification results reused only
-  within their declared scope.
-- [Verification design](plans/verification-cost.md) records the separation of
-  source tests, routine installation checks and release qualification. The
-  performance guide above defines the current gate selection.
-- [Compact checkpoints](plans/checkpoint-storage.md) records the released storage
-  design and its remaining retention work.
-- [GitHub governance](github-governance.md) defines repository settings,
-  required checks, and the evidence unavailable when hosted CI cannot run.
-- [Release HOP](releasing.md) publishes verified files to GitHub and PyPI.
-- [Product roadmap](plans/roadmap.md) separates released capabilities, source
-  capabilities, and remaining work.
-- [Construction usability principles](plans/construction-user-journey.md) define
-  intent preservation, progressive detail and molecular handoff expectations.
-- [Construction implementation inventory](plans/retained-overhead-construction-inventory.md)
-  locates molecular responsibilities and reproducible allocation measurements.
-- [Write useful documentation](documentation-contract.md) covers task flow,
-  examples, references and readable navigation.
-- [Architecture decisions](../architecture/decisions/) record public contract
-  and ownership changes.
+Use the [user task index](../index.md) to find the workflow your change affects.
 
-Run `bash ./scripts/agent-preflight --strict` before editing. For review,
-choose the [verification
-boundary](performance/verification.md#choose-the-verification-boundary):
-`scripts/agent-verify --scope presentation` for molecular views,
-`--scope source` for molecular/API behavior, and the default full gate for
-merge, release, packaging or uncertain scope. Full defaults to extended
-installation; CI may select `--distribution routine` for documented
-non-packaging changes. Each scope includes strict preflight and browser
-checks. Strict preflight checks source-layout limits before the expensive
-molecular replay suite. GitHub additionally verifies Linux behavior,
-permissions, integration, and branch protection. Node.js 22 or newer is
-required for development.
+## Change and verify HOP
 
-## Delivery decisions and acceptance records
+- [Find construction modules and tests](construction-map.md).
+- [Choose and run verification](performance/verification.md#choose-the-verification-boundary).
+- [Measure search, replay or display cost](performance.md).
+- [Write a guide or reference](documentation-contract.md).
 
-Use the roadmap above for current scope. These records preserve the rationale
-and acceptance checks for individual increments.
+## Release and support HOP
 
-- [Complete scaffold options](plans/scaffold-options.md) records bounded exploration
-  before local selection, explicit retrieval and controlled-set discovery.
-- [Product-first discovery](plans/product-first-discovery.md) records desired
-  scaffold authoring, permitted preparations and stage-aware comparison.
-- [Comparison specifications](plans/comparison-specification.md) records required
-  molecular sets, alternative preparations and explicit hairpin handoff.
-- [Terminal scaffold comparisons](plans/terminal-scaffold-comparisons.md) records
-  terminal intent, stage-qualified controls, required-member search and prior-material reuse.
+- [Check GitHub rules and hosted verification](github-governance.md).
+- [Release verified files to GitHub and PyPI](releasing.md).
+- [Check known limits and planned work](plans/roadmap.md).
+
+## Design and acceptance records
+
+- [Architecture decisions](../architecture/decisions/) explain public contracts
+  and ownership boundaries.
+- [Construction usability principles](plans/construction-user-journey.md) describe
+  how users specify intent, inspect results and retrieve materials.
+- [Scaffold options](plans/scaffold-options.md),
+  [product-first discovery](plans/product-first-discovery.md),
+  [comparison specifications](plans/comparison-specification.md),
+  [grouped comparisons](plans/grouped-comparisons.md) and
+  [terminal comparisons](plans/terminal-scaffold-comparisons.md) record the
+  acceptance criteria for those workflows.
+- [Construction inventory](plans/retained-overhead-construction-inventory.md),
+  [checkpoint storage](plans/checkpoint-storage.md) and
+  [verification design](plans/verification-cost.md) retain implementation
+  decisions and measurements.
