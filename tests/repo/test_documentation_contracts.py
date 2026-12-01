@@ -123,6 +123,16 @@ def test_landing_page_keeps_navigation_and_example_separate() -> None:
     assert "version or commit" in citation
 
 
+def test_atlas_animation_uses_a_published_media_tag() -> None:
+    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    urls = re.findall(r'<img src="([^"]+/atlas-demo\.webp)"', readme)
+    assert len(urls) == 1
+    assert re.fullmatch(
+        r"https://raw\.githubusercontent\.com/e-south/hop-design/atlas-demo-v[1-9][0-9]*/assets/atlas-demo\.webp",
+        urls[0],
+    )
+
+
 def test_installation_continues_into_the_primary_discovery_tutorial() -> None:
     install = (REPO_ROOT / "docs/guides/install.md").read_text(encoding="utf-8")
     tutorial = (REPO_ROOT / "docs/guides/discover-designs.md").read_text(encoding="utf-8")

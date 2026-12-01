@@ -22,6 +22,8 @@ remove its panel letter in the export copy, and fit the rounded frame to the rou
 the three slide subtitles. The 1480 × 826 WebP plays at up to 740 pixels wide
 in the README. The loop keeps all 15 stops and uses transparent rounded corners.
 
-Both READMEs embed the same file at a specific commit. To refresh the animation,
-use the reviewed Figure 2 clip and its saved subtitle layer, publish the WebP
-here, and update both embeds.
+Both READMEs embed the WebP from its own published tag, `atlas-demo-v1`.
+For a new animation, export the reviewed clip with its saved subtitle layer.
+Push a new `atlas-demo-vN` tag containing the WebP and verify that the raw
+URL serves the expected bytes. Then update both embeds. Keep existing asset
+tags so published package descriptions can still load their animations.
