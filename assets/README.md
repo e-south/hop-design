@@ -12,7 +12,7 @@ inspect the result at README width. Use consistent molecule and oligo symbols.
 
 [`preparation-figure.webp`](preparation-figure.webp) is the design overview
 from Figure 1a. Export the saved page from a disposable copy with the panel
-letter hidden, crop above the separator, and add the rounded README frame.
+letter hidden, crop above the separator, and add the rounded frame for the [documentation index](../docs/index.md).
 
 [`atlas-demo.webp`](atlas-demo.webp) is the Figure 2 dissertation clip with
 the three slide subtitles. The 1480 × 826 WebP plays at up to 740 pixels wide

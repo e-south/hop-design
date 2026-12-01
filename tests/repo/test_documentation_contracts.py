@@ -51,16 +51,14 @@ def test_public_landing_page_routes_without_becoming_a_manual() -> None:
     assert readme.startswith("# ![Hairpin Oligonucleotide Processing (HOP) Design")
     assert "assets/hop-design-banner.png" in readme
     assert "—" not in readme
-    assert "docs/guides/install.md" in readme
-    assert "docs/guides/quickstart.md" in readme
     assert "https://github.com/e-south/hop-design/blob/main/AGENTS.md" in readme
     assert "[AGENTS.md](AGENTS.md)" not in readme
-    assert "CONTRIBUTING.md" in readme
-    assert "SECURITY.md" in readme
-    assert "docs/index.md" in readme
     normalized = " ".join(readme.split())
     docs_index = (REPO_ROOT / "docs/index.md").read_text(encoding="utf-8")
     for route in (
+        "guides/quickstart.md",
+        "guides/substrate-spaces.md",
+        "../SECURITY.md",
         "guides/discover-product-scaffolds.md",
         "guides/specify-a-comparison.md",
         "guides/design-a-construction.md",
@@ -74,7 +72,6 @@ def test_public_landing_page_routes_without_becoming_a_manual() -> None:
     assert "scientist-facing facade" not in readme
     assert "second authority" not in readme
     assert "publication example" not in readme
-    assert "docs/guides/substrate-spaces.md" in readme
     assert "domain-specific language" not in readme
     assert "```" not in readme
     assert "## Install" not in readme
@@ -100,13 +97,22 @@ def test_landing_page_opens_with_one_short_product_paragraph() -> None:
         assert term in overview.lower()
 
 
-def test_landing_page_routes_tasks_and_ends_with_versioned_citation_guidance() -> None:
+def test_landing_page_routes_first_use_through_one_contents_section() -> None:
     readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
-    sections = re.findall(r"^## (.+)$", readme, flags=re.MULTILINE)
+    docs_index = (REPO_ROOT / "docs/index.md").read_text(encoding="utf-8")
 
-    assert sections == ["Start here", "Documentation", "Contribute", "Cite HOP"]
-    citation = " ".join(readme.split("## Cite HOP", maxsplit=1)[1].split())
-    assert "cite" in citation.lower()
+    assert re.findall(r"^## (.+)$", readme, flags=re.MULTILINE) == ["Start here"]
+    for route in (
+        "docs/guides/install.md",
+        "docs/guides/discover-designs.md",
+        "docs/guides/discover-designs.md#return-to-saved-results",
+        "docs/index.md",
+        "docs/start/mental-model.md",
+        "CONTRIBUTING.md",
+    ):
+        assert f"/blob/main/{route})" in readme
+    assert "/hop-design/issues)" in readme
+    citation = " ".join(docs_index.split("## Cite HOP", maxsplit=1)[1].split())
     assert "version or commit" in citation
 
 
@@ -153,12 +159,11 @@ def test_scientist_surface_keeps_the_64_member_space_as_a_verification_fixture()
     cli = read_documentation("docs/reference/cli.md")
     spec_path = REPO_ROOT / "examples" / "fixed-site-three-base-context.yaml"
 
-    for text in (readme, quickstart, guide):
+    for text in (quickstart, guide):
         assert "define" in text.lower()
         assert "preview" in text.lower()
         assert "compile" in text.lower()
-    for text in (readme, quickstart):
-        assert "payload library" not in text.lower()
+    assert "payload library" not in quickstart.lower()
     assert "hop-design space preview" in guide
     assert "hop-design space compile" in guide
     assert "hop-design verify" in guide
