@@ -105,10 +105,9 @@ push verification before permitting direct or unchecked main updates. Release
 still qualifies its exact wheel/sdist and supported Python versions. Coverage
 reports come from PR qualification; there is no separate post-merge report.
 
-The README badge reads the Codecov report for a tested commit. After a source
-merge, update both the badge's report ID and its link to the successful PR commit
-when its tested tree matches the merged tree. The badge shows Codecov's reported
-percentage. The source gate uses its own coverage.py calculation and 90% floor.
+The README uses Codecov's standard badge for the last report uploaded to
+`main`. A CI dispatch on `main` refreshes that report. The source gate
+uses coverage.py and enforces its own 90% floor.
 
 The coverage choice was measured on one exhaustive-completion/replay test using
 three alternating fresh-process trials per condition (macOS arm64,

@@ -2,8 +2,8 @@
 
 Load one skill for the task:
 
-- Use HOP: `.agents/skills/hop-design-user/SKILL.md`.
-- Change or review HOP: `.agents/skills/hop-maintainer/SKILL.md`.
+- Use HOP with the [user skill](.agents/skills/hop-design-user/SKILL.md).
+- Change or review HOP with the [maintainer skill](.agents/skills/hop-maintainer/SKILL.md).
 Load the other only for a repository defect or public-use verification.
 ## Find the contract
 - Product meaning or terminology: `docs/start/mental-model.md` and
@@ -15,8 +15,7 @@ Load the other only for a repository defect or public-use verification.
 - Bundle identity or replay: `RELIABILITY.md` and the matching bundle reference.
 
 ## Verify changes
-Run targeted checks while editing, then use the scope in
-`docs/dev/performance/verification.md#choose-the-verification-boundary`:
+Run targeted checks while editing and follow the [verification guide](docs/dev/performance/verification.md#choose-the-verification-boundary).
 
 - Molecular views, typography, layout or browser interaction only:
   `bash ./scripts/agent-verify --scope presentation` plus visual and molecular-inventory review.
