@@ -81,7 +81,7 @@ The oligo CSV lets you look up an exact sequence by name.
 <p align="center">The map shows alternative preparations for one fixed stem.</p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/e-south/hop-design/atlas-demo-v1/assets/atlas-demo.webp" width="740" alt="The selected map point, hairpin, and trace show the same preparation.">
+  <img src="https://raw.githubusercontent.com/e-south/hop-design/atlas-demo-v2/assets/atlas-demo.webp" width="740" alt="The selected map point, hairpin, and trace show the same preparation.">
 </p>
 
 <p align="center">The trace shows one preparation’s lengths, sequences, and enzymes.

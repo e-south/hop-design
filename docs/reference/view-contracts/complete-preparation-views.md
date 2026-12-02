@@ -96,9 +96,9 @@ Nucleotide ink uses an explicit uppercase cap-height offset for consistent SVG
 and PDF centering. Exact per-base hit rectangles and addresses remain separate
 from typography. Full-resolution and continuation exports preserve base access.
 The concise single-hairpin overview reserves complete primer silhouettes and
-labels before placing connected enzyme names. One best-mapped footprint per
-enzyme and displayed presence status anchors its curved callout; every site keeps
-its own footprint, presence and title. Regional headings and floating dimensions
+labels before placing connected enzyme names. Distinct footprints have separate
+callouts. Coincident contours with the same displayed enzyme name and color share
+one callout that addresses both sites. Regional headings and floating dimensions
 are omitted here because the accompanying grouped trace supplies that context;
 parameter locations and complete definitions remain address-bound in metadata.
 Recognition sites use translucent, rounded bands above region fills and beneath

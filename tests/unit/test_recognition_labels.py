@@ -7,36 +7,53 @@ from xml.etree import ElementTree as ET
 from hop_design.export.construction.molecular.recognition_sites import recognition_site_overlays
 
 
-def test_compact_overview_keeps_same_enzyme_names_at_both_molecular_regions(monkeypatch):
-    from hop_design.export.construction.molecular.primitives import annotation_policy
-    from hop_design.export.construction.molecular.teaching_annotations import layout
+def test_compact_overview_names_distinct_footprints_of_the_same_enzyme():
+    from hop_design.export.construction.molecular.teaching_annotations.layout import (
+        OverviewLabels,
+        compact_recognition_overlays,
+    )
 
-    # Changing a presentation palette cannot merge distinct molecular regions.
-    monkeypatch.setattr(annotation_policy, "site_color", lambda role: "#112233")
-
-    basal, closing = object(), object()
-    state = NS(
-        recognition_sites=[
+    points = {
+        (strand, i): (100 + i * 16, 160) for strand in ("retained", "coincident") for i in range(20)
+    }
+    sites = []
+    for name, strand, start in (
+        ("first", "retained", 0),
+        ("separate", "retained", 12),
+        ("same-drawing", "coincident", 0),
+    ):
+        addresses = [NS(strand_id=strand, index=i) for i in range(start, start + 5)]
+        sites.append(
             NS(
+                site_id=name,
                 enzyme_id="same",
-                site_id=key,
-                role="strand_exposure",
-                recognition=(address,),
+                enzyme_name="Nickase",
+                role="basal_nick",
+                orientation="forward",
                 presence="partial",
+                substrate_eligibility="unassessed",
+                orientation_path=addresses,
+                recognition=addresses,
             )
-            for key, address in (("basal", basal), ("foldback", closing))
-        ],
-        bases=[
-            NS(address=basal, neighborhood="assembly"),
-            NS(address=closing, neighborhood="closing"),
-        ],
+        )
+    projection = NS(
+        operations=(),
+        recognition_sites=sites,
+        state=NS(state_id="state", pairings=(), phase=NS(value="adapter_ligated")),
+        bases=(),
+        layout_frame=None,
     )
-    captured = {}
-    monkeypatch.setattr(
-        layout, "recognition_site_overlays", lambda *args, **kwargs: captured.update(kwargs) or ""
+    labels = OverviewLabels(points, width=560, size=24)
+    root = ET.fromstring(
+        "<svg>" + compact_recognition_overlays(projection, points, labels) + "</svg>"
     )
-    layout.compact_recognition_overlays(state, {}, NS(placer=None, size=32))
-    assert captured["label_site_ids"] == frozenset({"basal", "foldback"})
+    addressed = {
+        frozenset(json.loads(group.attrib["data-site-labels"]))
+        for group in root.findall(".//*[@data-site-labels]")
+    }
+    assert addressed == {frozenset({"first", "same-drawing"}), frozenset({"separate"})}
+    assert len(root.findall(".//*[@data-site-id]")) == 3
+    assert len(root.findall(".//*[@data-site-leader]")) == 2
 
 
 def test_repeated_sites_keep_both_addressed_footprints_and_names():
