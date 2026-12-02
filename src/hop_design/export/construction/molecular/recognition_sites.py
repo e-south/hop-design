@@ -26,12 +26,15 @@ def recognition_site_overlays(
     strand_labels: bool = False,
     site_leaders: bool = True,
     footprint_scope: FootprintScope = "structural",
+    coalesce_coincident_labels: bool = False,
 ) -> str:
     if site_labels not in ("all", "operations"):
         raise ValueError("Unknown site-label policy.")
     operations = {o.operation_id: o for o in projection.operations}
     rows = []
-    named: dict[tuple[str, str, str], list[tuple[str, float, float]]] = defaultdict(list)
+    named: dict[tuple[str, str, str | tuple[str, ...]], list[tuple[str, float, float]]] = (
+        defaultdict(list)
+    )
     labels = labels or LabelPlacer()
     for site in projection.recognition_sites:
         operation = operations.get(site.site_id)
@@ -72,6 +75,7 @@ def recognition_site_overlays(
         )
         members = [(a.strand_id, a.index) for a in site.recognition]
         boxes = []
+        contours = []
         remaining = set(members)
         clusters = []
         while remaining:
@@ -116,6 +120,7 @@ def recognition_site_overlays(
             boxes.append((x, z, y, w))
             labels.occupied.append((x, y, z - x, w - y))
             contour = rounded_path(outline, radius=6)
+            contours.append(contour)
             dash = ' stroke-dasharray="5 3"' if site.presence in {"partial", "unresolved"} else ""
             rows.append(
                 f'<path data-members="{escape(json.dumps(cluster), quote=True)}" '
@@ -138,28 +143,28 @@ def recognition_site_overlays(
             label = site.enzyme_name
             if site.presence in {"partial", "unresolved"}:
                 label += "*"
+            anchor = tuple(sorted(contours)) if coalesce_coincident_labels else site.site_id
             if strand_labels:
                 middle = (
                     min(y for _, y in points.values()) + max(y for _, y in points.values())
                 ) / 2
                 below = (top + bottom) / 2 > middle
                 y = bottom + label_size + 10 if below else top - 10
-                named[label, color, site.site_id].append((site.site_id, (x + right) / 2, y))
             else:
-                named[label, color, site.site_id].append((site.site_id, (x + right) / 2, top - 9))
+                y = top - 9
+            named[label, color, anchor].append((site.site_id, (x + right) / 2, y))
         rows.append("</g>")
     for (label, color, _), anchors in named.items():
-        center = sum(x for _, x, _ in anchors) / len(anchors)
+        # Shared callouts have the same drawn contour, but may map to different strands.
+        primary, center, y = anchors[0]
         x = center - text_width(label, label_size) / 2
-        y = min(y for _, _, y in anchors)
         ids = escape(json.dumps([site for site, _, _ in anchors]), quote=True)
         rows.append(
-            f'<g data-site-labels="{ids}" '
-            f'data-label-for-site="{escape(anchors[0][0], quote=True)}">'
+            f'<g data-site-labels="{ids}" data-label-for-site="{escape(primary, quote=True)}">'
         )
-        if len(anchors) == 1:
-            a, b, width, height = labels.place(x, y, label, size=label_size)
-            site = next(s for s in projection.recognition_sites if s.site_id == anchors[0][0])
+        a, b, width, height = labels.place(x, y, label, size=label_size)
+        if site_leaders:
+            site = next(s for s in projection.recognition_sites if s.site_id == primary)
             positions = [points[address.strand_id, address.index] for address in site.recognition]
             px = (min(p[0] for p in positions) + max(p[0] for p in positions)) / 2
             py = (min(p[1] for p in positions) + max(p[1] for p in positions)) / 2
@@ -170,30 +175,16 @@ def recognition_site_overlays(
                 min(p[0] for p in points.values()) + max(p[0] for p in points.values())
             ) / 2
             bow = min(22, max(10, abs(ty - py) / 4)) * (-1 if px < molecule_center else 1)
-            if site_leaders:
-                rows.append(
-                    f'<path data-site-leader="true" d="M{px},{py} Q{px + bow},{bend} {tx},{ty}" '
-                    f'fill="none" stroke="{color}" stroke-opacity=".9" '
-                    'stroke-width="3" stroke-linecap="round"/>'
-                )
-            box = escape(json.dumps([a, b, width, height]), quote=True)
             rows.append(
-                f'<text data-label-kind="recognition" data-label-box="{box}" '
-                f'x="{a}" y="{b + label_size}" font-size="{label_size}" '
-                f'fill="{color}">{escape(label)}</text>'
+                f'<path data-site-leader="true" d="M{px},{py} Q{px + bow},{bend} {tx},{ty}" '
+                f'fill="none" stroke="{color}" stroke-opacity=".9" '
+                'stroke-width="3" stroke-linecap="round"/>'
             )
-        else:
-            a, b, width, height = labels.place(x, y, label, size=label_size)
-            box = escape(json.dumps([a, b, width, height]), quote=True)
-            for _, px, py in anchors:
-                rows.append(
-                    f'<path d="M{a + width / 2},{b + height} L{px},{py}" '
-                    f'fill="none" stroke="{color}" stroke-opacity=".25"/>'
-                )
-            rows.append(
-                f'<text data-label-kind="recognition" data-label-box="{box}" '
-                f'x="{a}" y="{b + label_size}" font-size="{label_size}" '
-                f'fill="{color}">{escape(label)}</text>'
-            )
+        box = escape(json.dumps([a, b, width, height]), quote=True)
+        rows.append(
+            f'<text data-label-kind="recognition" data-label-box="{box}" '
+            f'x="{a}" y="{b + label_size}" font-size="{label_size}" '
+            f'fill="{color}">{escape(label)}</text>'
+        )
         rows.append("</g>")
     return "".join(rows)

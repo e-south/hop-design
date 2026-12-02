@@ -8,7 +8,6 @@ from hop_design.models.construction.projections.inspection import MolecularState
 
 from ..label_layout import LabelPlacer, coalesce_horizontal
 from ..parameter_boundaries import boundary_point
-from ..primitives.annotation_policy import footprint_region
 from ..primitives.typography import text_width
 from ..printing.panels import base_box
 from ..recognition_sites import recognition_site_overlays
@@ -97,18 +96,7 @@ def compact_recognition_overlays(
     points: dict[tuple[str, int], tuple[float, float]],
     labels: OverviewLabels,
 ) -> str:
-    """Name best-mapped sites without competing with the parameter overview."""
-    names: dict[tuple[str, str, bool], str] = {}
-    for site in sorted(state.recognition_sites, key=lambda s: -len(s.recognition)):
-        if site.recognition:
-            names.setdefault(
-                (
-                    site.enzyme_id,
-                    footprint_region(state, site.role, site.recognition),
-                    site.presence in {"partial", "unresolved"},
-                ),
-                site.site_id,
-            )
+    """Name distinct visible footprints and share labels at exact overlaps."""
     return recognition_site_overlays(
         state,
         points,
@@ -116,7 +104,7 @@ def compact_recognition_overlays(
         label_size=labels.size,
         strand_labels=True,
         site_leaders=True,
-        label_site_ids=frozenset(names.values()),
+        coalesce_coincident_labels=True,
         footprint_scope="structural",
     )
 
