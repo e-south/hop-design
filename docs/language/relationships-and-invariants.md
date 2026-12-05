@@ -45,9 +45,9 @@ annealing length `a`, that forward span is `[n-a, n)`. Primer 5′ tails are out
 the annealing span. Replay rejects a binding at a different template interval,
 even if its content identity has been recomputed.
 
-HOP owns these molecular contracts and neutral projections. Client studies
-own frozen runs, observations, interpretation, and asset promotion. Manuscript
-systems own accepted imports, claims, evidence cutoff, and final composition.
+HOP defines these molecular contracts independently of the applications that
+interpret and present its results. See the
+[architecture](../../ARCHITECTURE.md#product-boundary) for package and application boundaries.
 
 ## Implemented contracts
 

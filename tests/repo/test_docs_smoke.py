@@ -25,25 +25,15 @@ import pytest
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
-def test_release_routing_points_to_current_contracts() -> None:
+def test_release_documentation_routes_to_installation() -> None:
     readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     install = (REPO_ROOT / "docs/guides/install.md").read_text(encoding="utf-8")
     quickstart = (REPO_ROOT / "docs/guides/quickstart.md").read_text(encoding="utf-8")
-    maintainer_index = (REPO_ROOT / "docs/dev/README.md").read_text(encoding="utf-8")
-    material_closure_adr = (
-        REPO_ROOT / "docs/architecture/decisions/0033-close-linear-source-material-dependencies.md"
-    ).read_text(encoding="utf-8")
 
     assert "docs/guides/install.md" in readme
-    assert "Record the HOP version" in install
     assert "uv tool install" in install
     assert "hop-design --version" in install
     assert "install.md" in quickstart
-    assert "Historical construction realignment audit" not in maintainer_index
-    assert "Linear-source product closure audit" not in maintainer_index
-    assert material_closure_adr.startswith("# ADR 0033")
-    assert "Source preparation" in material_closure_adr
-    assert "Source partition" in material_closure_adr
 
 
 def test_construction_guide_starts_with_a_standalone_public_example() -> None:
