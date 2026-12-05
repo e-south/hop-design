@@ -139,7 +139,5 @@ separately from semantic changes. A schema change requires an architecture
 decision record, explicit compatibility posture, negative tests, and an update
 to the reference docs.
 
-The payload-centered construction schemas are a pre-1.0 breaking change. They
-use the accepted terms directly and add no retired-field aliases or fallback
-readers. Existing immutable bundle schemas remain valid as the authorities they
-already describe; they are not reinterpreted as staged construction results.
+Use the declared schema field names without aliases or implicit fallback
+readers. Immutable bundles retain the semantics of their declared schemas.

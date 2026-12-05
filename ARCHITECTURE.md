@@ -318,11 +318,10 @@ The verified design may therefore occupy a nonzero subspan of
 the PCR product, with outer source periphery and primer handles remaining
 explicit.
 
-HOP may emit neutral tidy data and diagram-ready molecular projections.
-Client studies own scientific runs, observations, interpretation, and asset
-promotion. Manuscript systems own accepted evidence snapshots, claims, and
-figure composition. Neither consumer may drive HOP's molecular semantics.
+HOP exposes tabular data and molecular projections for other applications.
+Those applications conduct their studies, interpret results, and compose their
+own figures. HOP defines its molecular semantics independently of them.
 
-The [documentation index](docs/index.md) mirrors these sibling surfaces.
-Historical architecture choices and their amendments remain in the
-[decision index](docs/architecture/decisions/README.md).
+The [documentation index](docs/index.md) links to the package's public guides.
+See the [architecture decisions](docs/architecture/decisions/README.md) for the
+reasons behind these boundaries.
