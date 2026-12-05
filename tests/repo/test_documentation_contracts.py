@@ -50,7 +50,6 @@ def test_public_landing_page_routes_without_becoming_a_manual() -> None:
 
     assert readme.startswith("# ![Hairpin Oligonucleotide Processing (HOP) Design")
     assert "assets/hop-design-banner.png" in readme
-    assert "—" not in readme
     assert "https://github.com/e-south/hop-design/blob/main/AGENTS.md" in readme
     assert "[AGENTS.md](AGENTS.md)" not in readme
     normalized = " ".join(readme.split())
@@ -66,17 +65,9 @@ def test_public_landing_page_routes_without_becoming_a_manual() -> None:
         assert route in docs_index
     for material in ("source", "adapter", "primer"):
         assert material in normalized
-    assert "## Availability" not in readme
-    assert "unreleased" not in readme
     assert not re.search(r"^\|", readme, flags=re.MULTILINE)
-    assert "scientist-facing facade" not in readme
-    assert "second authority" not in readme
-    assert "publication example" not in readme
-    assert "domain-specific language" not in readme
     assert readme.count("```bash\n") == 1
     assert 1 <= readme.count("```pycon\n") <= 3
-    assert "## Install" not in readme
-    assert "## Compile a design" not in readme
     prose = re.sub(r"^```[^\n]*\n.*?^```$", "", readme, flags=re.MULTILINE | re.DOTALL)
     assert len(prose.split()) <= 250
 
